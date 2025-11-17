@@ -19,7 +19,7 @@ def index():
 @app.route('/predictdata', methods=['GET','POST'])
 def predict_datapoint():
     if request.method=="POST":
-        Temprature=float(request.form.get('Temprature'))
+        Temperature=float(request.form.get('Temperature'))
         RH= float(request.form.get('RH'))
         Ws= float(request.form.get('Ws'))
         Rain= float(request.form.get('Rain'))
@@ -30,7 +30,7 @@ def predict_datapoint():
         Region=float(request.form.get('Region'))
 
 
-        new_data_scaled=standard_scaler.tranform([[Temprature,RH,Ws,Rain,FFMC,DMC,ISI,Classes,Region]])
+        new_data_scaled=standard_scaler.transform([[Temperature,RH,Ws,Rain,FFMC,DMC,ISI,Classes,Region]])
         result=ridge_model.predict(new_data_scaled)
 
         return render_template('home.html',results=result[0])
